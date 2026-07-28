@@ -41,25 +41,5 @@ chain2 = summary_of_topic | llm
 print("\nSummary")
 print(chain2.invoke({"topic_details": response1.content}).content)
 
-"""
-chain = prompt | llm
-print(chain.invoke({"topic": "Artificial Intelligence"}).content)
-
-prompt = PromptTemplate(
-    input_variables=["topic"],
-    template=
-    Explain the following topic in simple words and it should be short:
-
-    Topic: {topic}
-   
-)
-
-
-formatted_prompt = prompt.format(topic="Artificial Intelligence")
-
-response = llm.invoke(formatted_prompt)
-
-print(response.content)
-"""
 
 
