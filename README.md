@@ -1,144 +1,129 @@
-# LangChain Starter with Google Gemini
+Here is a professional README for your project.
 
-A beginner-friendly collection of **LangChain** examples using the **Google Gemini API**. This repository demonstrates the fundamentals of working with LangChain, including prompt templates, chains, and Gemini model integration.
+# LangChain + LangSmith Demo
+
+A beginner-friendly project demonstrating how to build a simple AI application using **LangChain**, **Google Gemini**, and **LangSmith**. The application uses prompt templates, executes requests through an LCEL (LangChain Expression Language) chain, and enables LangSmith tracing to monitor prompts, responses, and execution flow.
 
 ## Features
 
-- Connect LangChain with the Google Gemini API
-- Use environment variables to securely manage API keys
-- Create and use `PromptTemplate`
-- Build simple LangChain pipelines
-- Learn the LangChain Expression Language (LCEL)
-- Beginner-friendly and well-commented code
+* Uses **Google Gemini** as the Large Language Model (LLM)
+* Implements **Prompt Templates** for structured prompting
+* Builds workflows using **LangChain Expression Language (LCEL)**
+* Generates a simple explanation of a given topic
+* Summarizes the generated explanation
+* Enables **LangSmith Tracing**
+* Records prompts, responses, execution time, and model interactions
+* Visualizes the complete execution flow in the LangSmith dashboard
 
-## Tech Stack
+## Project Workflow
 
-- Python
-- LangChain
-- Google Gemini API
-- python-dotenv
+1. User provides a topic.
+2. A Prompt Template generates an explanation request.
+3. The prompt is sent to the Gemini model through an LCEL chain.
+4. The generated explanation is returned.
+5. A second Prompt Template summarizes the explanation.
+6. LangSmith traces every step of the workflow automatically.
+
+## Technologies Used
+
+* Python
+* LangChain
+* LangChain Expression Language (LCEL)
+* Google Gemini API
+* LangSmith
+* python-dotenv
 
 ## Project Structure
 
+```text
+.
+├── main.py
+├── .env                 # Create this file locally (not committed)
+├── .gitignore
+└── README.md
 ```
-LangChain-Starter/
-│
-├── .env                # Create this file (not included in the repository)
-├── README.md
-└── Python files
-```
-
-## Prerequisites
-
-Before running the project, make sure you have:
-
-- Python 3.10 or later
-- A Google Gemini API Key
 
 ## Installation
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/langchain-starter.git
-cd langchain-starter
+git clone <repository-url>
+cd <repository-folder>
 ```
 
-### 2. Create a virtual environment (Recommended)
-
-**Windows**
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-**macOS/Linux**
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install the required packages
-
-Install the required libraries manually:
+Install the required packages:
 
 ```bash
 pip install langchain
-pip install langchain-core
 pip install langchain-google-genai
+pip install langsmith
 pip install python-dotenv
 ```
 
-Or install them in a single command:
+Or install everything together:
 
 ```bash
-pip install langchain langchain-core langchain-google-genai python-dotenv
+pip install langchain langchain-google-genai langsmith python-dotenv
 ```
 
-## Configure the Environment Variables
+## Environment Variables
 
-The `.env` file is **not included** in this repository for security reasons.
-
-Create a file named `.env` in the project root and add your Gemini API key:
+Create a `.env` file in the project root and add:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
+LANGSMITH_API_KEY=your_langsmith_api_key
+LANGSMITH_TRACING=true
+LANGSMITH_PROJECT=Simple-LangChain-Demo
 ```
 
-Replace `your_gemini_api_key_here` with your actual Google Gemini API key.
+> **Note:** The `.env` file is intentionally **not committed** to the repository for security reasons.
 
-## How to Run
-
-Run any Python file using:
+## Running the Project
 
 ```bash
-python filename.py
+python main.py
 ```
 
-For example:
+## LangSmith Integration
 
-```bash
-python app.py
-```
+This project demonstrates automatic tracing with LangSmith.
 
-## Topics Covered
+Each execution records:
 
-- Prompt Templates
-- Chat Models
-- LCEL (`|` Operator)
-- Basic Chains
-- Prompt Chaining
-- Google Gemini Integration
+* Prompt templates
+* Formatted prompts
+* Model responses
+* Execution flow
+* Execution time
+* Token usage (when available)
+* Errors (if any)
 
-## Important Notes
+Open your LangSmith dashboard to inspect each run and understand how your LangChain application executes step by step.
 
-- The `.env` file is intentionally **excluded** from this repository to keep API keys secure.
-- Never commit your API keys or other sensitive credentials to GitHub.
-- Make sure your `.gitignore` file contains:
+## Learning Objectives
 
-```gitignore
-.env
-venv/
-__pycache__/
-```
+This project demonstrates:
+
+* Prompt engineering with LangChain
+* Using Google Gemini with LangChain
+* Building LCEL chains
+* Chaining multiple prompts together
+* Observing application execution using LangSmith
+* AI application debugging through tracing
 
 ## Future Improvements
 
-- Output Parsers
-- Sequential Chains
-- Memory
-- RAG (Retrieval-Augmented Generation)
-- Agents
-- Tools
-- Chat History
-- Vector Databases
+* Add conversational memory
+* Build a chatbot interface
+* Introduce output parsers
+* Add document loaders
+* Implement Retrieval-Augmented Generation (RAG)
+* Extend the workflow using LangGraph
 
-## License
+## Developed By
 
-This project is intended for learning and educational purposes.
+**Ahmad Mustafa**
 
----
-
-**Developed by Ahmad Mustafa** as a learning project to explore **LangChain** and the **Google Gemini API**.
+Developed as a learning project to demonstrate LangChain workflows, Google Gemini integration, LCEL chains, and LangSmith tracing.
